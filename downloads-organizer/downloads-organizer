@@ -1,0 +1,10 @@
+#!/bin/bash
+TARGET_DIR="$HOME/Downloads"
+cd $TARGET_DIR || exit
+
+mv *.png *.jpg *.gif "$HOME/Pictures" 2>/dev/null
+mv *.mp3 *.wav "$HOME/Music" 2>/dev/null
+mv *.mp4 *.mkv *.avi "$HOME/Videos" 2>/dev/null
+mv *.pdf *.docx *.txt "$HOME/Documents" 2>/dev/null
+
+echo "Downloads folder sorted successfully."
