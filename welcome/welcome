@@ -1,0 +1,15 @@
+#!/bin/bash
+
+#you can change it however you like
+CITY="Archangelsk"
+COUNTRY="RU"
+API_KEY=""
+
+echo "Hello, $USER!"
+echo "Today is: $(date)"
+echo "System work time:"
+uptime -p
+echo "Weather in ${CITY}:"
+
+curl -s "https://api.openweathermap.org/data/2.5/weather?q=${CITY},${COUNTRY}&appid=${API_KEY}&units=metric" |
+jq -r '.weather[0].description, "Temperature: \(.main.temp)°C"'
