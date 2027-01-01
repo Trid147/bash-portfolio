@@ -1,0 +1,52 @@
+#!/bin/bash
+
+set -euo pipefail
+
+main() {
+    local project_name="${1:-}"
+
+    if [[ -z "$project_name" ]]; then
+        echo "Error: project name not specified"
+        echo "Example: $0 my_app"
+        exit 1
+    fi
+
+    uv init --lib "$project_name"
+    cd "$project_name"
+
+    mkdir -p tests/
+
+    cat << EOF > README.md
+# $project_name
+
+## Summary
+
+## Preview
+
+## Installation
+
+## License
+
+EOF
+
+# using >> instead of > below to avoid overwriting
+
+    cat << EOF >> .gitignore
+
+.env
+EOF
+
+    cat << EOF >> pyproject.toml
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["F", "E501", "I", "B"]
+EOF
+
+    uv add --dev ruff pytest
+
+}
+
+main "$@"
